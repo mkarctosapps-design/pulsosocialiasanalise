@@ -29,7 +29,10 @@ export const ScriptStudioView: React.FC<ScriptStudioViewProps> = ({
     if (defaultNiche && !niche) {
       setNiche(defaultNiche);
     }
-  }, [defaultNiche, niche]);
+    if (referenceChannel && defaultNiche && !topic) {
+      setTopic(`Como Dominar ${defaultNiche} e Superar o Modelo de ${referenceChannel} em 30 Dias`);
+    }
+  }, [defaultNiche, referenceChannel, niche, topic]);
 
   const visibleTools = filterEditingTools(FREE_BEGINNER_EDITING_TOOLS, toolFilter);
 
@@ -112,9 +115,27 @@ export const ScriptStudioView: React.FC<ScriptStudioViewProps> = ({
             </div>
 
             <div className="md:col-span-5">
-              <label htmlFor="script-topic" className="block text-xs font-semibold text-slate-700">
-                Tema ou Ideia Central do Vídeo
-              </label>
+              <div className="flex items-center justify-between">
+                <label htmlFor="script-topic" className="block text-xs font-semibold text-slate-700">
+                  Tema ou Ideia Central do Vídeo
+                </label>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const ideas = [
+                      `O Segredo Oculto de ${referenceChannel || 'Grandes Canais'} em ${niche || 'Conteúdo'} Exposto`,
+                      `Como Fiz ${niche || 'Conteúdo'} do Zero e Superei Canais Milionários`,
+                      `A Verdade Incomodativa que Ninguém Te Conta sobre ${niche || 'Crescimento'}`,
+                      `O Erro Fatal em ${niche || 'Vídeos'} que Destrói sua Retenção`,
+                    ];
+                    const randomIdea = ideas[Math.floor(Math.random() * ideas.length)];
+                    setTopic(randomIdea);
+                  }}
+                  className="text-[11px] font-semibold text-rose-600 hover:text-rose-700 cursor-pointer"
+                >
+                  ⚡ Gerar Ideia Superior IA
+                </button>
+              </div>
               <input
                 id="script-topic"
                 type="text"
