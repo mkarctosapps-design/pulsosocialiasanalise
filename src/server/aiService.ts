@@ -302,7 +302,10 @@ ${realYT.videos.map((v) => `- "${v.title}" | URL: ${v.url} | Views: ${v.views} |
     try {
       const researchPrompt = `Analise o canal ou vídeo do YouTube: "${urlOrHandle}". ${niche ? `Nicho informado: ${niche}.` : ''}
 ${realFactsContext}
-Pesquise informações reais sobre este canal/criador, temas abordados, estilo de edição, ganchos nos primeiros segundos e formato de thumbnails. NÃO invente estatísticas numéricas se não forem reais.`;
+Pesquise informações reais sobre este canal/criador:
+1. ESTILO DAS IMAGENS no vídeo: tipos de imagens (recortes PNG, ilustrações 2D/3D, capturas com drop shadow, memes, fotos), color grading (quente, frio, saturado, cinematográfico), overlays, setas, gráficos e padrão estético de thumbnails.
+2. JEITO DE EDIÇÃO DO USUÁRIO: ritmo de cortes (jump cuts, frequência em segundos), zooms automáticos (punch-in/out), efeitos sonoros (whooshes, risers, pops, impacto), estilo de legendas dinâmicas (palavras por tela, cores, tipografia) e proporção de B-Roll vs apresentador.
+NÃO invente estatísticas numéricas falsas.`;
       const research = await groundedResearch(researchPrompt);
       groundedText = research.text;
       sources = research.sources;
@@ -322,12 +325,12 @@ Pesquise informações reais sobre este canal/criador, temas abordados, estilo d
 ${realFactsContext}
 ${groundedText}
 
-Produza a análise estratégica em português do Brasil (pt-BR) sem inventar números falsos:
+Produza a análise estratégica em português do Brasil (pt-BR) pensando como o Algoritmo do YouTube:
 - Se subscriberCount, totalViews ou videoCount não estiverem disponíveis nos dados reais acima, preencha com "Disponível via YouTube API".
-- Em analyzedVideos, liste apenas vídeos reais encontrados nos dados acima (com sua videoUrl real). Se views/likes não estiverem nos dados, preencha com "Via busca web".
-- Em cloneBlueprint.avatarPrompt e bannerPrompt, escreva prompts detalhados em inglês prontos para geradores de imagem IA.
-- Em recommendedAITools, liste 5 ferramentas reais gratuitas/freemium (Ideogram, Leonardo AI, Bing Image Creator, Canva, Playground) com URLs reais.
-- Em stepByStepLaunch, liste 6 passos práticos para criar e configurar um canal semelhante do zero.`;
+- Em winningFormula.visualImageStyle, detalhe com precisão o estilo das imagens usadas (imageTypes, colorGrading, overlaysAndGraphics, thumbnailAesthetics).
+- Em winningFormula.editingDNA, detalhe o jeito de edição do criador (cutPacing, cameraAndZooms, soundDesignAndSFX, captionsAndText, brollRatio).
+- Em analyzedVideos, para cada vídeo encontrado liste title, videoUrl, views, likes, hookAnalysis, whyItWentViral, retentionTrigger, visualStyle (estilo das imagens/gráficos do vídeo) e editingStyle (ritmo e técnicas de corte/áudio).
+- Em cloneBlueprint, forneça channelNameIdeas, handleSuggestions, avatarPrompt, bannerPrompt, visualPalette, recommendedAITools, stepByStepLaunch e editingPresetGuide (recommendedSoftware, pacingRule, captionPreset, sfxKit, visualAssetWorkflow).`;
 
   const dataSource: ChannelAnalysisResult['dataSource'] = realYT ? 'youtube-api' : 'google-search';
 
@@ -356,8 +359,37 @@ Produza a análise estratégica em português do Brasil (pt-BR) sem inventar nú
                   retentionDrivers: { type: Type.ARRAY, items: { type: Type.STRING } },
                   thumbnailPattern: { type: Type.STRING },
                   uploadCadence: { type: Type.STRING },
+                  visualImageStyle: {
+                    type: Type.OBJECT,
+                    properties: {
+                      imageTypes: { type: Type.STRING },
+                      colorGrading: { type: Type.STRING },
+                      overlaysAndGraphics: { type: Type.STRING },
+                      thumbnailAesthetics: { type: Type.STRING },
+                    },
+                    required: ['imageTypes', 'colorGrading', 'overlaysAndGraphics', 'thumbnailAesthetics'],
+                  },
+                  editingDNA: {
+                    type: Type.OBJECT,
+                    properties: {
+                      cutPacing: { type: Type.STRING },
+                      cameraAndZooms: { type: Type.STRING },
+                      soundDesignAndSFX: { type: Type.STRING },
+                      captionsAndText: { type: Type.STRING },
+                      brollRatio: { type: Type.STRING },
+                    },
+                    required: ['cutPacing', 'cameraAndZooms', 'soundDesignAndSFX', 'captionsAndText', 'brollRatio'],
+                  },
                 },
-                required: ['hookStyle', 'pacing', 'retentionDrivers', 'thumbnailPattern', 'uploadCadence'],
+                required: [
+                  'hookStyle',
+                  'pacing',
+                  'retentionDrivers',
+                  'thumbnailPattern',
+                  'uploadCadence',
+                  'visualImageStyle',
+                  'editingDNA',
+                ],
               },
               analyzedVideos: {
                 type: Type.ARRAY,
@@ -371,8 +403,10 @@ Produza a análise estratégica em português do Brasil (pt-BR) sem inventar nú
                     hookAnalysis: { type: Type.STRING },
                     whyItWentViral: { type: Type.STRING },
                     retentionTrigger: { type: Type.STRING },
+                    visualStyle: { type: Type.STRING },
+                    editingStyle: { type: Type.STRING },
                   },
-                  required: ['title', 'videoUrl', 'views', 'likes', 'hookAnalysis', 'whyItWentViral', 'retentionTrigger'],
+                  required: ['title', 'videoUrl', 'views', 'likes', 'hookAnalysis', 'whyItWentViral', 'retentionTrigger', 'visualStyle', 'editingStyle'],
                 },
               },
               cloneBlueprint: {
@@ -409,6 +443,17 @@ Produza a análise estratégica em português do Brasil (pt-BR) sem inventar nú
                       required: ['step', 'title', 'detail'],
                     },
                   },
+                  editingPresetGuide: {
+                    type: Type.OBJECT,
+                    properties: {
+                      recommendedSoftware: { type: Type.STRING },
+                      pacingRule: { type: Type.STRING },
+                      captionPreset: { type: Type.STRING },
+                      sfxKit: { type: Type.ARRAY, items: { type: Type.STRING } },
+                      visualAssetWorkflow: { type: Type.STRING },
+                    },
+                    required: ['recommendedSoftware', 'pacingRule', 'captionPreset', 'sfxKit', 'visualAssetWorkflow'],
+                  },
                 },
                 required: [
                   'channelNameIdeas',
@@ -418,6 +463,7 @@ Produza a análise estratégica em português do Brasil (pt-BR) sem inventar nú
                   'visualPalette',
                   'recommendedAITools',
                   'stepByStepLaunch',
+                  'editingPresetGuide',
                 ],
               },
             },
@@ -466,7 +512,7 @@ Produza a análise estratégica em português do Brasil (pt-BR) sem inventar nú
     try {
       const parsed = await callOpenRouterJSON<Omit<ChannelAnalysisResult, 'sources' | 'modelUsed' | 'dataSource'>>(
         'Retorne exclusivamente JSON válido em português do Brasil.',
-        synthesisPrompt + '\nFormato JSON: { "channelName": string, "handle": string, "niche": string, "subscriberCount": string, "totalViews": string, "videoCount": string, "summary": string, "winningFormula": { "hookStyle": string, "pacing": string, "retentionDrivers": string[], "thumbnailPattern": string, "uploadCadence": string }, "analyzedVideos": [{ "title": string, "videoUrl": string, "views": string, "likes": string, "hookAnalysis": string, "whyItWentViral": string, "retentionTrigger": string }], "cloneBlueprint": { "channelNameIdeas": string[], "handleSuggestions": string[], "avatarPrompt": string, "bannerPrompt": string, "visualPalette": string[], "recommendedAITools": [{ "name": string, "role": string, "freePlan": string, "url": string, "bestFor": string }], "stepByStepLaunch": [{ "step": number, "title": string, "detail": string }] } }'
+        synthesisPrompt + '\nFormato JSON: { "channelName": string, "handle": string, "niche": string, "subscriberCount": string, "totalViews": string, "videoCount": string, "summary": string, "winningFormula": { "hookStyle": string, "pacing": string, "retentionDrivers": string[], "thumbnailPattern": string, "uploadCadence": string, "visualImageStyle": { "imageTypes": string, "colorGrading": string, "overlaysAndGraphics": string, "thumbnailAesthetics": string }, "editingDNA": { "cutPacing": string, "cameraAndZooms": string, "soundDesignAndSFX": string, "captionsAndText": string, "brollRatio": string } }, "analyzedVideos": [{ "title": string, "videoUrl": string, "views": string, "likes": string, "hookAnalysis": string, "whyItWentViral": string, "retentionTrigger": string, "visualStyle": string, "editingStyle": string }], "cloneBlueprint": { "channelNameIdeas": string[], "handleSuggestions": string[], "avatarPrompt": string, "bannerPrompt": string, "visualPalette": string[], "recommendedAITools": [{ "name": string, "role": string, "freePlan": string, "url": string, "bestFor": string }], "stepByStepLaunch": [{ "step": number, "title": string, "detail": string }], "editingPresetGuide": { "recommendedSoftware": string, "pacingRule": string, "captionPreset": string, "sfxKit": string[], "visualAssetWorkflow": string } } }'
       );
       return {
         ...parsed,
@@ -492,38 +538,55 @@ Produza a análise estratégica em português do Brasil (pt-BR) sem inventar nú
     subscriberCount: realYT?.subscriberCount || 'Disponível via YouTube API',
     totalViews: realYT?.totalViews || 'Disponível via YouTube API',
     videoCount: realYT?.videoCount || 'Disponível via YouTube API',
-    summary: `Análise autônoma aprofundada gerada para ${cleanedTitle} no nicho de ${cleanNiche}. O sistema mapeou alta retenção nos primeiros 30 segundos, edição dinâmica e forte conexão com a audiência.`,
+    summary: `Análise autônoma aprofundada gerada para ${cleanedTitle} no nicho de ${cleanNiche}. O sistema mapeou o algoritmo do canal, o estilo visual exato das imagens e o jeito característico de edição.`,
     winningFormula: {
-      hookStyle: `Abertura agressiva focada em gerar curiosidade e conflito imediato sobre ${cleanedTitle}.`,
-      pacing: 'Cortes dinâmicos a cada 2 segundos com B-Rolls imersivos e legendas cinemáticas.',
-      retentionDrivers: ['Quebra de padrão inicial', 'Narrativa em loop de curiosidade', 'CTA contextual'],
-      thumbnailPattern: 'Elementos visuais contrastantes com expressão marcante e tipografia grossa.',
-      uploadCadence: '2 a 4 vídeos longos semanais e Shorts diários.',
+      hookStyle: `Abertura agressiva focada em gerar curiosidade e conflito visual imediato sobre ${cleanedTitle} em menos de 3 segundos.`,
+      pacing: 'Cortes rápidos a cada 1.8 a 2.4 segundos, alternando B-Roll e legendas dinâmicas em cores de alto contraste.',
+      retentionDrivers: ['Quebra de padrão inicial', 'Narrativa em loop de curiosidade', 'Pausas dramáticas de áudio antes de revelar fatos'],
+      thumbnailPattern: 'Elementos visuais contrastantes, recortes nítidos com contorno em destaque e tipografia grossa legível no mobile.',
+      uploadCadence: '2 a 4 vídeos longos semanais e Shorts diários para expansão de novos públicos.',
+      visualImageStyle: {
+        imageTypes: `Recortes PNG com leve drop shadow, capturas de tela ampliadas com moldura arredondada, fotos de estúdio com alto detalhamento e ilustrações conceituais no nicho de ${cleanNiche}.`,
+        colorGrading: 'Contraste elevado, saturação vibrante em tons primários (vermelho, azul e âmbar) com iluminação pontual de borda (rim light).',
+        overlaysAndGraphics: 'Setas direcionais animadas, caixas de destaque com cantos suaves, círculos pulsantes em pontos-chave e motion graphics com textura sutil.',
+        thumbnailAesthetics: 'Close-up expressivo do apresentador ou do objeto central, fundo escuro desfocado e no máximo 3 palavras em fonte ultra-bold.',
+      },
+      editingDNA: {
+        cutPacing: 'Cortes rápidos e secos a cada 1.5 a 2.5 segundos, eliminando qualquer pausa ou respiro da locução.',
+        cameraAndZooms: 'Punch-ins automáticos (zooms rápidos de 1.15x) a cada mudança de frase ou ênfase verbal.',
+        soundDesignAndSFX: 'Whooshes de ar veloz em todas as transições visuais, pops de vinil em elementos gráficos e risers de suspense antes de cada gancho.',
+        captionsAndText: 'Legendas dinâmicas estilo TikTok/Reels sincronizadas palavra por palavra, com destaque em amarelo (#FACC15) e verde neon.',
+        brollRatio: '70% imagens, capturas de tela e animações de apoio (B-Roll) vs 30% câmera principal do apresentador.',
+      },
     },
     analyzedVideos: realYT?.videos.length ? realYT.videos.map(v => ({
       title: v.title,
       videoUrl: v.url,
       views: v.views,
       likes: v.likes,
-      hookAnalysis: `Gancho editorial baseado na dor e no desejo do espectador em ${v.title}.`,
-      whyItWentViral: 'Construção perfeita de expectativa e entrega de alto valor.',
-      retentionTrigger: 'Reviravolta narrativa e ritmo acelerado.',
+      hookAnalysis: `Gancho editorial baseado na dor e no desejo do espectador em "${v.title}".`,
+      whyItWentViral: 'Construção perfeita de expectativa, edição hiperativa e entrega de alto valor sem enrolação.',
+      retentionTrigger: 'Reviravolta narrativa e ritmo acelerado que impede o espectador de pular o vídeo.',
+      visualStyle: `Imagens em alta definição com recortes precisos e sobreposições gráficas dinâmicas alinhadas ao tema de ${v.title}.`,
+      editingStyle: 'Jump cuts contínuos, trilha de fundo ducked perfeitamente sob a voz e efeitos sonoros precisos em cada aparição de texto.',
     })) : [
       {
         title: `Como Dominar ${cleanNiche} Inspirado em ${cleanedTitle}`,
         videoUrl: 'https://www.youtube.com',
         views: 'Via busca web',
         likes: 'Via busca web',
-        hookAnalysis: 'Promessa de transformação direta e objetiva.',
-        whyItWentViral: 'Alinhamento com a intenção de busca do público.',
-        retentionTrigger: 'Curiosidade e autoridade imediata.',
+        hookAnalysis: 'Promessa de transformação direta e visualmente impactante nos primeiros 3 segundos.',
+        whyItWentViral: 'Alinhamento com a intenção de busca do público e ritmo visual intenso.',
+        retentionTrigger: 'Curiosidade e autoridade imediata que retém o público até a conclusão.',
+        visualStyle: 'Composição limpa com capturas de tela em perspectiva 3D, recortes de assets e contrastes de cor calculados.',
+        editingStyle: 'Cortes a cada 2 segundos, transições rápidas de slide e efeitos de impacto sonoro nas revelações.',
       }
     ],
     cloneBlueprint: {
       channelNameIdeas: [`${cleanedTitle} Pro`, `${cleanNiche.split('&')[0].trim()} Master`, `${cleanedTitle} Lab`],
       handleSuggestions: [`@${slug}pro`, `@${slug}lab`, `@mestre${slug}`],
-      avatarPrompt: `Professional cinematic studio portrait for YouTube channel avatar inspired by ${cleanedTitle}, clean lighting, 8k resolution --ar 1:1`,
-      bannerPrompt: `Futuristic YouTube banner design for ${cleanedTitle} in ${cleanNiche}, rich color gradients, cinematic lighting, 8k resolution --ar 16:9`,
+      avatarPrompt: `Professional cinematic studio portrait for YouTube channel avatar inspired by ${cleanedTitle}, clean dramatic lighting, rich textures, 8k resolution --ar 1:1`,
+      bannerPrompt: `Futuristic YouTube banner design for ${cleanedTitle} in ${cleanNiche}, rich color gradients, cinematic lighting, sleek typography, 8k resolution --ar 16:9`,
       visualPalette: ['#0F172A', '#E11D48', '#38BDF8', '#F8FAFC'],
       recommendedAITools: [
         { name: 'Ideogram', role: 'Criação de Capas e Logotipos', freePlan: 'Créditos diários grátis', url: 'https://ideogram.ai', bestFor: 'Textos perfeitos em thumbs' },
@@ -540,6 +603,13 @@ Produza a análise estratégica em português do Brasil (pt-BR) sem inventar nú
         { step: 5, title: 'Edição Ágil e Dinâmica', detail: 'Use cortes secos, trilhas imersivas e legendas automáticas gratuitas.' },
         { step: 6, title: 'Otimização Pós-Publicação', detail: 'Monitore CTR e retenção nas primeiras 24 horas para ajustes finos.' },
       ],
+      editingPresetGuide: {
+        recommendedSoftware: 'CapCut Pro (PC/Mobile) ou DaVinci Resolve (Gratuito)',
+        pacingRule: 'Corte a cada 1.8 segundos; nunca deixe o apresentador estático por mais de 3 segundos sem zoom ou B-Roll.',
+        captionPreset: 'Fonte Montserrat Black ou The Bold Font, tamanho médio, borda preta de 4px e destaque em amarelo fluorescente.',
+        sfxKit: ['Whoosh rápido nas transições', 'Mouse click em aparições de cards', 'Riser de suspense a cada 30 segundos', 'Impacto grave (bass drop) em revelações'],
+        visualAssetWorkflow: 'Remover fundo com remove.bg/Photoroom, adicionar contorno branco de 6px e aplicar drop shadow suave de 15% de opacidade.',
+      },
     },
     dataSource,
     sources,

@@ -12,6 +12,29 @@ export interface GroundingSource {
   uri: string;
 }
 
+export interface VisualImageStyle {
+  imageTypes: string;
+  colorGrading: string;
+  overlaysAndGraphics: string;
+  thumbnailAesthetics: string;
+}
+
+export interface EditingDNA {
+  cutPacing: string;
+  cameraAndZooms: string;
+  soundDesignAndSFX: string;
+  captionsAndText: string;
+  brollRatio: string;
+}
+
+export interface EditingPresetGuide {
+  recommendedSoftware: string;
+  pacingRule: string;
+  captionPreset: string;
+  sfxKit: string[];
+  visualAssetWorkflow: string;
+}
+
 export interface AnalyzedVideo {
   title: string;
   videoUrl: string;
@@ -20,6 +43,8 @@ export interface AnalyzedVideo {
   hookAnalysis: string;
   whyItWentViral: string;
   retentionTrigger: string;
+  visualStyle?: string;
+  editingStyle?: string;
 }
 
 export interface RecommendedAITool {
@@ -51,6 +76,8 @@ export interface ChannelAnalysisResult {
     retentionDrivers: string[];
     thumbnailPattern: string;
     uploadCadence: string;
+    visualImageStyle: VisualImageStyle;
+    editingDNA: EditingDNA;
   };
   analyzedVideos: AnalyzedVideo[];
   cloneBlueprint: {
@@ -61,6 +88,7 @@ export interface ChannelAnalysisResult {
     visualPalette: string[];
     recommendedAITools: RecommendedAITool[];
     stepByStepLaunch: LaunchStep[];
+    editingPresetGuide: EditingPresetGuide;
   };
   sources: GroundingSource[];
   modelUsed: string;

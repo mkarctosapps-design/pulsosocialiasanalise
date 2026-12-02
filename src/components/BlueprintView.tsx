@@ -1,5 +1,18 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, Check, CheckSquare, Copy, ExternalLink, Image as ImageIcon, Square } from 'lucide-react';
+import {
+  ArrowLeft,
+  Check,
+  CheckSquare,
+  Copy,
+  ExternalLink,
+  Film,
+  Image as ImageIcon,
+  Layers,
+  Scissors,
+  Square,
+  Type,
+  Volume2,
+} from 'lucide-react';
 import type { ChannelAnalysisResult } from '../types/studio.ts';
 
 interface BlueprintViewProps {
@@ -217,6 +230,87 @@ export const BlueprintView: React.FC<BlueprintViewProps> = ({
           </div>
         </div>
       </section>
+
+      {cloneBlueprint.editingPresetGuide && (
+        <section className="rounded-xl border border-slate-200 bg-white p-6">
+          <div className="flex flex-col gap-1 border-b border-slate-100 pb-4">
+            <div className="flex items-center gap-2">
+              <span className="studio-gradient-bg flex h-7 w-7 items-center justify-center rounded-lg text-white">
+                <Scissors className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <h3 className="text-lg font-semibold text-slate-900">
+                Guia Prático de Edição &amp; Estilo de Imagem para Replicar
+              </h3>
+            </div>
+            <p className="text-xs text-slate-500">
+              Diretrizes exatas de timeline, software, legendas e pacote sonoro para reproduzir a retenção do canal original.
+            </p>
+          </div>
+
+          <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+            <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-4">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-700">
+                <Film className="h-4 w-4 text-indigo-600" aria-hidden="true" />
+                Software Recomendado
+              </div>
+              <p className="mt-2 text-xs font-semibold text-slate-900">
+                {cloneBlueprint.editingPresetGuide.recommendedSoftware}
+              </p>
+            </div>
+
+            <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-4">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-700">
+                <Scissors className="h-4 w-4 text-rose-600" aria-hidden="true" />
+                Regra de Ritmo (Pacing)
+              </div>
+              <p className="mt-2 text-xs leading-relaxed text-slate-700">
+                {cloneBlueprint.editingPresetGuide.pacingRule}
+              </p>
+            </div>
+
+            <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-4">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-700">
+                <Type className="h-4 w-4 text-amber-600" aria-hidden="true" />
+                Preset de Legendas
+              </div>
+              <p className="mt-2 text-xs leading-relaxed text-slate-700">
+                {cloneBlueprint.editingPresetGuide.captionPreset}
+              </p>
+            </div>
+
+            <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-4">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-700">
+                <Layers className="h-4 w-4 text-emerald-600" aria-hidden="true" />
+                Workflow de Imagens
+              </div>
+              <p className="mt-2 text-xs leading-relaxed text-slate-700">
+                {cloneBlueprint.editingPresetGuide.visualAssetWorkflow}
+              </p>
+            </div>
+          </div>
+
+          {cloneBlueprint.editingPresetGuide.sfxKit && cloneBlueprint.editingPresetGuide.sfxKit.length > 0 && (
+            <div className="mt-5 rounded-lg border border-slate-200 bg-slate-50/40 p-4">
+              <div className="flex items-center gap-2">
+                <Volume2 className="h-4 w-4 text-slate-700" aria-hidden="true" />
+                <h4 className="text-xs font-semibold text-slate-900">
+                  Kit de Efeitos Sonoros Essenciais (SFX)
+                </h4>
+              </div>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {cloneBlueprint.editingPresetGuide.sfxKit.map((sfx, idx) => (
+                  <span
+                    key={idx}
+                    className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-mono font-medium text-slate-800 shadow-2xs"
+                  >
+                    <span aria-hidden="true">🔊</span> {sfx}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+        </section>
+      )}
 
       <section className="rounded-xl border border-slate-200 bg-white p-6">
         <h3 className="text-lg font-semibold text-slate-900">

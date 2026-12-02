@@ -3,8 +3,14 @@ import {
   ArrowRight,
   ExternalLink,
   Film,
+  Layers,
   Loader2,
+  Palette,
+  Scissors,
   Search,
+  Sparkles,
+  Type,
+  Volume2,
   Youtube,
 } from 'lucide-react';
 import { SAMPLE_CHANNEL_LINKS } from '../data/presets.ts';
@@ -405,6 +411,109 @@ export const AnalyzerView: React.FC<AnalyzerViewProps> = ({
             </div>
           </section>
 
+          {/* Estilo das Imagens & DNA de Edição */}
+          {(analysis.winningFormula.visualImageStyle || analysis.winningFormula.editingDNA) && (
+            <section className="rounded-xl border border-slate-200 bg-white p-6">
+              <div className="flex flex-col gap-1 border-b border-slate-100 pb-4">
+                <div className="flex items-center gap-2">
+                  <span className="studio-gradient-bg flex h-7 w-7 items-center justify-center rounded-lg text-white">
+                    <Sparkles className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <h3 className="text-lg font-semibold tracking-tight text-slate-900">
+                    Estilo Visual das Imagens &amp; DNA de Edição
+                  </h3>
+                </div>
+                <p className="text-xs text-slate-500">
+                  Desconstrução cirúrgica de como o criador monta as imagens e o ritmo de cortes para prender a atenção do algoritmo e da audiência.
+                </p>
+              </div>
+
+              <div className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-2">
+                {/* Visual Image Style */}
+                {analysis.winningFormula.visualImageStyle && (
+                  <div className="rounded-xl border border-slate-200/80 bg-slate-50/60 p-5">
+                    <div className="flex items-center gap-2 text-indigo-700">
+                      <Palette className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      <h4 className="text-sm font-bold tracking-tight text-slate-900">
+                        Estilo das Imagens &amp; Elementos Gráficos
+                      </h4>
+                    </div>
+                    <dl className="mt-4 space-y-3.5 text-xs">
+                      <div>
+                        <dt className="font-semibold text-slate-700">Tipos de Imagens &amp; Renders</dt>
+                        <dd className="mt-1 leading-relaxed text-slate-600 bg-white p-2.5 rounded-lg border border-slate-100">
+                          {analysis.winningFormula.visualImageStyle.imageTypes}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="font-semibold text-slate-700">Color Grading, Luz &amp; Contraste</dt>
+                        <dd className="mt-1 leading-relaxed text-slate-600 bg-white p-2.5 rounded-lg border border-slate-100">
+                          {analysis.winningFormula.visualImageStyle.colorGrading}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="font-semibold text-slate-700">Overlays, Adesivos &amp; Grafismos</dt>
+                        <dd className="mt-1 leading-relaxed text-slate-600 bg-white p-2.5 rounded-lg border border-slate-100">
+                          {analysis.winningFormula.visualImageStyle.overlaysAndGraphics}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="font-semibold text-slate-700">Estética das Thumbnails</dt>
+                        <dd className="mt-1 leading-relaxed text-slate-600 bg-white p-2.5 rounded-lg border border-slate-100">
+                          {analysis.winningFormula.visualImageStyle.thumbnailAesthetics}
+                        </dd>
+                      </div>
+                    </dl>
+                  </div>
+                )}
+
+                {/* Editing DNA */}
+                {analysis.winningFormula.editingDNA && (
+                  <div className="rounded-xl border border-slate-200/80 bg-slate-50/60 p-5">
+                    <div className="flex items-center gap-2 text-rose-700">
+                      <Scissors className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      <h4 className="text-sm font-bold tracking-tight text-slate-900">
+                        DNA do Jeito de Edição do Criador
+                      </h4>
+                    </div>
+                    <dl className="mt-4 space-y-3.5 text-xs">
+                      <div>
+                        <dt className="font-semibold text-slate-700">Ritmo de Cortes (Pacing &amp; Jump Cuts)</dt>
+                        <dd className="mt-1 leading-relaxed text-slate-600 bg-white p-2.5 rounded-lg border border-slate-100">
+                          {analysis.winningFormula.editingDNA.cutPacing}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="font-semibold text-slate-700">Câmera, Enquadramento &amp; Zooms</dt>
+                        <dd className="mt-1 leading-relaxed text-slate-600 bg-white p-2.5 rounded-lg border border-slate-100">
+                          {analysis.winningFormula.editingDNA.cameraAndZooms}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="font-semibold text-slate-700">Design de Som &amp; Efeitos Sonoros (SFX)</dt>
+                        <dd className="mt-1 leading-relaxed text-slate-600 bg-white p-2.5 rounded-lg border border-slate-100">
+                          {analysis.winningFormula.editingDNA.soundDesignAndSFX}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="font-semibold text-slate-700">Legendas Dinâmicas &amp; Tipografia</dt>
+                        <dd className="mt-1 leading-relaxed text-slate-600 bg-white p-2.5 rounded-lg border border-slate-100">
+                          {analysis.winningFormula.editingDNA.captionsAndText}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="font-semibold text-slate-700">Proporção B-Roll vs. Talking-Head</dt>
+                        <dd className="mt-1 leading-relaxed text-slate-600 bg-white p-2.5 rounded-lg border border-slate-100">
+                          {analysis.winningFormula.editingDNA.brollRatio}
+                        </dd>
+                      </div>
+                    </dl>
+                  </div>
+                )}
+              </div>
+            </section>
+          )}
+
           {/* Analyzed Videos + Sources */}
           <section className="rounded-xl border border-slate-200 bg-white p-6">
             <h3 className="text-lg font-semibold text-slate-900">Vídeos Analisados</h3>
@@ -442,6 +551,22 @@ export const AnalyzerView: React.FC<AnalyzerViewProps> = ({
                     <strong className="text-slate-800">Motivo do alcance:</strong> {video.whyItWentViral} ·{' '}
                     <strong className="text-slate-800">Retenção:</strong> {video.retentionTrigger}
                   </p>
+                  {(video.visualStyle || video.editingStyle) && (
+                    <div className="mt-2.5 flex flex-wrap gap-2 text-[11px]">
+                      {video.visualStyle && (
+                        <span className="inline-flex items-center gap-1.5 rounded-md border border-indigo-100 bg-indigo-50/70 px-2.5 py-1 text-indigo-900">
+                          <Palette className="h-3 w-3 shrink-0 text-indigo-600" aria-hidden="true" />
+                          <span className="font-semibold text-indigo-950">Estilo Visual:</span> {video.visualStyle}
+                        </span>
+                      )}
+                      {video.editingStyle && (
+                        <span className="inline-flex items-center gap-1.5 rounded-md border border-amber-200 bg-amber-50/80 px-2.5 py-1 text-amber-900">
+                          <Scissors className="h-3 w-3 shrink-0 text-amber-700" aria-hidden="true" />
+                          <span className="font-semibold text-amber-950">Edição:</span> {video.editingStyle}
+                        </span>
+                      )}
+                    </div>
+                  )}
                 </article>
               ))}
             </div>
