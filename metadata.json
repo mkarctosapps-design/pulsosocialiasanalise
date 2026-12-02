@@ -1,0 +1,8 @@
+{
+  "name": "Pulso Studio — Inteligência Viral para YouTube",
+  "description": "Plataforma inteligente para análise de canais do YouTube, busca de tendências em tempo real, roteiros de alta retenção, criação de identidade visual e automação multiplataforma.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,101 @@
+import type { EditingTool } from '../utils/channelLogic.ts';
+
+export const FREE_BEGINNER_EDITING_TOOLS: EditingTool[] = [
+  {
+    id: 'capcut',
+    name: 'CapCut Desktop & Web',
+    category: 'pc-fraco',
+    platforms: 'Windows · macOS · Web · Android · iOS',
+    learningCurve: 'Iniciante',
+    watermark: 'Sem marca d’água nos recursos gratuitos',
+    bestFor: 'Vídeos dinâmicos, legendas automáticas e Shorts',
+    strengths: [
+      'Legendas automáticas em português com 1 clique',
+      'Transições, zooms e efeitos sonoros na biblioteca gratuita',
+      'Roda leve em notebooks básicos e tem versão no navegador',
+    ],
+    url: 'https://www.capcut.com',
+  },
+  {
+    id: 'davinci',
+    name: 'DaVinci Resolve Free',
+    category: 'profissional',
+    platforms: 'Windows · macOS · Linux',
+    learningCurve: 'Intermediário',
+    watermark: 'Zero marca d’água · Exportação 4K 60fps',
+    bestFor: 'Documentários, edição de áudio Fairlight e correção de cor',
+    strengths: [
+      'Edição profissional gratuita sem assinatura',
+      'Ferramentas integradas de limpeza de voz e equalização',
+      'Cut Page acelerada para montar vídeos longos rapidamente',
+    ],
+    url: 'https://www.blackmagicdesign.com/products/davinciresolve',
+  },
+  {
+    id: 'clipchamp',
+    name: 'Microsoft Clipchamp',
+    category: 'pc-fraco',
+    platforms: 'Windows 11 · Navegador Chrome/Edge',
+    learningCurve: 'Iniciante',
+    watermark: 'Exportação 1080p gratuita sem marca d’água',
+    bestFor: 'Narração por voz neural e cortes rápidos no navegador',
+    strengths: [
+      'Conversor de texto em fala em PT-BR integrado',
+      'Banco de mídia e faixas livres de direitos autorais',
+      'Interface direta sem exigir placa de vídeo dedicada',
+    ],
+    url: 'https://clipchamp.com',
+  },
+  {
+    id: 'vn-editor',
+    name: 'VN Video Editor',
+    category: 'celular',
+    platforms: 'Android · iOS · macOS',
+    learningCurve: 'Iniciante',
+    watermark: '100% sem marca d’água',
+    bestFor: 'Edição completa direto no celular sem mensalidade',
+    strengths: [
+      'Linha do tempo multipista com keyframes de zoom',
+      'Exportação em 4K 60fps gratuita',
+      'Importação fácil de fontes personalizadas e LUTs',
+    ],
+    url: 'https://www.vlognow.me',
+  },
+  {
+    id: 'kdenlive',
+    name: 'Kdenlive',
+    category: 'pc-fraco',
+    platforms: 'Windows · Linux · macOS',
+    learningCurve: 'Fácil–Intermediário',
+    watermark: 'Código aberto · Zero limitações',
+    bestFor: 'PCs modestos que travam em editores pesados',
+    strengths: [
+      'Geração automática de proxies para rodar fluido em PCs com pouca RAM',
+      'Sem anúncios e sem paywall de exportação',
+      'Atalhos personalizáveis para corte rápido de silêncios',
+    ],
+    url: 'https://kdenlive.org',
+  },
+  {
+    id: 'youcut',
+    name: 'YouCut + Audacity (Combo)',
+    category: 'celular',
+    platforms: 'Android · iOS (YouCut) + Desktop (Audacity)',
+    learningCurve: 'Iniciante',
+    watermark: 'Sem marca d’água no plano gratuito',
+    bestFor: 'Gravar e limpar áudio mesmo com microfone simples',
+    strengths: [
+      'Audacity remove ruído de fundo e equaliza a voz gratuitamente',
+      'YouCut comprime vídeos longos mantendo nitidez para upload',
+      'Fluxo prático para produzir usando apenas smartphone',
+    ],
+    url: 'https://www.audacityteam.org',
+  },
+];
+
+export const SAMPLE_CHANNEL_LINKS = [
+  { label: '@manualdomundo', value: 'https://www.youtube.com/@manualdomundo' },
+  { label: '@mkbhd', value: 'https://www.youtube.com/@mkbhd' },
+  { label: '@kurzgesagt', value: 'https://www.youtube.com/@kurzgesagt' },
+  { label: '@MrBeast', value: 'https://www.youtube.com/@MrBeast' },
+];
