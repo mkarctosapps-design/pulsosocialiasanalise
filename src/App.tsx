@@ -74,12 +74,17 @@ export default function App() {
       <aside className="hidden w-64 shrink-0 flex-col justify-between border-r border-slate-200 bg-white px-4 py-6 lg:sticky lg:top-0 lg:flex lg:h-screen">
         <div>
           <div className="flex items-center gap-2.5 px-2">
-            <span className="studio-gradient-bg flex h-8 w-8 items-center justify-center rounded-lg text-sm font-bold text-white">
+            <span className="studio-gradient-bg flex h-8 w-8 items-center justify-center rounded-lg text-sm font-bold text-white shadow-md">
               P
             </span>
-            <span className="font-display text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap">
-              Pulso Studio
-            </span>
+            <div className="flex items-center gap-1.5">
+              <span className="font-display text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap">
+                Pulso Studio
+              </span>
+              <svg className="h-5 w-5 text-rose-600 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+              </svg>
+            </div>
           </div>
 
           <nav aria-label="Menu principal" className="mt-8 space-y-1">
@@ -93,7 +98,7 @@ export default function App() {
                   onClick={() => switchTab(item.id)}
                   className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors whitespace-nowrap cursor-pointer ${
                     isActive
-                      ? 'bg-slate-900 text-white'
+                      ? 'bg-slate-900 text-white shadow-sm'
                       : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
                   }`}
                 >
@@ -106,11 +111,11 @@ export default function App() {
         </div>
 
         <div className="border-t border-slate-100 pt-4">
-          <div className="flex items-center gap-2 rounded-lg bg-slate-50 p-2.5 border border-slate-200/80">
-            <Sparkles className="h-4 w-4 text-rose-600 shrink-0" aria-hidden="true" />
+          <div className="flex items-center gap-2.5 rounded-lg bg-gradient-to-r from-slate-900 to-indigo-950 p-3 text-white shadow-inner">
+            <Sparkles className="h-4 w-4 text-rose-400 shrink-0 animate-pulse" aria-hidden="true" />
             <div>
-              <p className="text-xs font-semibold text-slate-900">Motor Autônomo Ativo</p>
-              <p className="text-[11px] text-slate-500">O sistema seleciona a IA ideal para cada tarefa.</p>
+              <p className="text-xs font-bold tracking-wide text-white">Supercomputador Viral 4.0</p>
+              <p className="text-[10px] text-slate-300">100% Ilimitado · Neural Zero-Cost</p>
             </div>
           </div>
           <p className="mt-2.5 px-1 text-xs text-slate-500">
@@ -119,7 +124,7 @@ export default function App() {
                 Canal ativo: <span className="font-medium text-slate-800">{analysis.handle}</span>
               </>
             ) : (
-              'Nenhum canal analisado ainda'
+              'Aguardando canal de referência'
             )}
           </p>
         </div>
